@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài Tập 1</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="baitap01.html">Bài tập 1</a>
+        <a href="baitap02.html">Bài tập 2</a>
+        <a href="baitap03.html">Bài tập 3</a>
+    </nav>
+
+    <div class="main-content">
+        <h2>Bài 1: Danh sách sản phẩm</h2>
+        <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm sản phẩm...">
+        <p id="notFound" class="error-msg">Không tìm thấy sản phẩm nào!</p>
+        <div id="productList" class="product-grid"></div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Laptop Dell XPS 13", price: "35.000.000 đ" },
+            { id: 2, name: "MacBook Air M2", price: "28.000.000 đ" },
+            { id: 3, name: "Bàn phím Logitech", price: "2.500.000 đ" },
+            { id: 4, name: "Chuột Razer", price: "1.200.000 đ" },
+            { id: 5, name: "Màn hình LG", price: "8.000.000 đ" }
+        ];
+
+        const listContainer = document.getElementById('productList');
+        
+        function render(list) {
+            listContainer.innerHTML = "";
+            if (list.length === 0) {
+                document.getElementById('notFound').style.display = 'block';
+            } else {
+                document.getElementById('notFound').style.display = 'none';
+                listContainer.innerHTML = list.map(p => `
+                    <div class="card">
+                        <h3>${p.name}</h3>
+                        <p style="color:green; font-weight:bold">${p.price}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const key = e.target.value.toLowerCase().trim();
+            const filtered = products.filter(p => p.name.toLowerCase().includes(key));
+            render(filtered);
+        });
+
+        render(products);
+    </script>
+</body>
+</html>

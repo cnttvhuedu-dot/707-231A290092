@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài Tập 3</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="baitap01.html">Bài tập 1</a>
+        <a href="baitap02.html">Bài tập 2</a>
+        <a href="baitap03.html">Bài tập 3</a>
+    </nav>
+
+    <div class="main-content" style="text-align:center">
+        <h2>Bài 3: Đồng hồ đếm ngược</h2>
+        <div id="timer" class="timer-display">10:00</div>
+        <p>Hệ thống tự động cảnh báo khi dưới 1 phút.</p>
+    </div>
+
+    <script>
+        let time = 10 * 60;
+        const el = document.getElementById('timer');
+        
+        const interval = setInterval(() => {
+            const m = Math.floor(time / 60);
+            const s = time % 60;
+            el.textContent = `${m < 10 ? '0'+m : m}:${s < 10 ? '0'+s : s}`;
+
+            if (time < 60) el.classList.add('urgent');
+            
+            if (time <= 0) {
+                clearInterval(interval);
+                el.textContent = "00:00";
+                setTimeout(() => alert("Hết giờ!"), 100);
+            }
+            time--;
+        }, 1000);
+    </script>
+</body>
+</html>

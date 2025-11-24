@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài Tập 2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Trang chủ</a>
+        <a href="baitap01.html">Bài tập 1</a>
+        <a href="baitap02.html">Bài tập 2</a>
+        <a href="baitap03.html">Bài tập 3</a>
+    </nav>
+
+    <div class="main-content">
+        <h2>Bài 2: Đăng ký thành viên</h2>
+        <form id="regForm">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" class="form-control">
+                <span class="error-text" id="errEmail">Email không hợp lệ.</span>
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="pass" class="form-control">
+                <span class="error-text" id="errPass">Pass: 8 ký tự, 1 hoa, 1 thường, 1 số.</span>
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="terms"> Đồng ý điều khoản
+            </div>
+            <button type="submit" style="padding:10px 20px; background:#27ae60; color:white; border:none; cursor:pointer">Đăng Ký</button>
+            <p id="successMsg" class="success-msg">Lưu LocalStorage thành công!</p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('regForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+            const terms = document.getElementById('terms').checked;
+            let valid = true;
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById('errEmail').style.display = 'block'; valid = false;
+            } else document.getElementById('errEmail').style.display = 'none';
+
+            if (!/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/.test(pass)) {
+                document.getElementById('errPass').style.display = 'block'; valid = false;
+            } else document.getElementById('errPass').style.display = 'none';
+
+            if (!terms) { alert("Chưa đồng ý điều khoản"); valid = false; }
+
+            if (valid) {
+                localStorage.setItem('user', JSON.stringify({email, pass}));
+                document.getElementById('successMsg').style.display = 'block';
+                this.reset();
+            }
+        });
+    </script>
+</body>
+</html>
